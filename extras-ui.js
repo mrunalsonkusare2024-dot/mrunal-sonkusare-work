@@ -226,7 +226,7 @@ function finale() {
 const gbState = { db: null, uid: null, ready: false, err: '', started: false, list: null };
 async function gbStart() {
   if (gbState.started) return; gbState.started = true;
-  const db = await capUse('db'); if (!db) { gbState.err = 'none'; gbRender(); return; }
+  const db = await capUse('db'); if (!db) { if (SB.url && SB.key) return sbStart(); gbState.err = 'none'; gbRender(); return; }
   gbState.db = db;
   const user = await capUse('user'); try { gbState.uid = user ? await user.id() : null; } catch (e) { gbState.uid = null; }
   const timer = setTimeout(() => { if (!gbState.ready) { gbState.err = 'slow'; gbRender(); } }, 10000);
@@ -238,6 +238,27 @@ async function gbStart() {
     }, () => { clearTimeout(timer); gbState.err = 'down'; gbRender(); });
   } catch (e) { gbState.err = 'down'; gbRender(); }
 }
+/* Outside Claude (e.g. GitHub Pages) the notes live in a free Supabase table: anyone may read and add, nobody may edit or delete. */
+const SB = { url: 'https://dnhycyvowkfswdepcifs.supabase.co', key: 'sb_publishable_DV3tWSdb5ak3UcwqUjJ7LA_BhSXMnrv' };
+const sbHead = () => ({ apikey: SB.key, 'Content-Type': 'application/json' });
+const sbClean = v => ({ id: String(v.id), name: typeof v.name === 'string' ? v.name.slice(0, 40) : '', text: typeof v.text === 'string' ? v.text.slice(0, 200) : '', at: +v.at || 0 });
+async function sbLoad() {
+  try {
+    const r = await fetch(SB.url + '/rest/v1/notes?select=id,name,text,at&order=at.desc&limit=40', { headers: sbHead() });
+    if (!r.ok) throw r.status;
+    P.gb.notes = (await r.json()).map(sbClean).filter(n => n.text); gbState.ready = true; gbState.err = '';
+  } catch (e) { if (!gbState.ready) gbState.err = 'down'; }
+  P.gb.dirty = true; gbRender();
+}
+function sbStart() { gbState.mode = 'sb'; sbLoad(); setInterval(() => { if (!document.hidden) sbLoad(); }, 30000); }
+async function gbSave(name, text) {
+  if (gbState.mode === 'sb') {
+    const r = await fetch(SB.url + '/rest/v1/notes', { method: 'POST', headers: { ...sbHead(), Prefer: 'return=minimal' }, body: JSON.stringify({ name, text, at: Date.now() }) });
+    if (!r.ok) throw new Error('sb ' + r.status); return sbLoad();
+  }
+  return gbState.db.collection('guestbook').doc(gbState.uid).set({ name, text, at: Date.now() });
+}
+const gbCanSave = () => gbState.mode === 'sb' || (gbState.db && gbState.uid);
 function gbRender() {
   wallRender();
   const list = gbState.list; if (!list || !list.isConnected) return;
@@ -285,9 +306,9 @@ function wallSetup(el) {
   form.addEventListener('submit', async e => {
     e.preventDefault(); const body = ta.value.trim().slice(0, 120), name = form.n.value.trim().slice(0, 40), kind = form.k.value;
     if (!body) { msg.textContent = 'Write a few words first.'; ta.focus(); return; }
-    if (!gbState.db || !gbState.uid) { msg.textContent = 'Pinning a note needs you to be signed in to Claude with access to this page.'; return; }
+    if (!gbCanSave()) { msg.textContent = 'Pinning a note needs you to be signed in to Claude with access to this page.'; return; }
     const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'Pinning…';
-    try { await gbState.db.collection('guestbook').doc(gbState.uid).set({ name, text: kind + ': ' + body, at: Date.now() }); msg.textContent = 'Pinned! Thank you.'; sfx('chime'); ta.value = ''; form.querySelector('.wf-c').textContent = '0/120'; }
+    try { await gbSave(name, kind + ': ' + body); msg.textContent = 'Pinned! Thank you.'; sfx('chime'); ta.value = ''; form.querySelector('.wf-c').textContent = '0/120'; }
     catch (err) { msg.textContent = err && err.code === 'invalid_argument' ? 'Only invited visitors can pin notes here.' : 'That didn’t go through. Try again in a moment.'; }
     btn.disabled = false;
   });
@@ -306,9 +327,9 @@ function openGuestbook() {
   form.addEventListener('submit', async e => {
     e.preventDefault(); const text = ta.value.trim().slice(0, 140), name = form.n.value.trim().slice(0, 40);
     if (!text) { msg.textContent = 'Write a few words first.'; ta.focus(); return; }
-    if (!gbState.db || !gbState.uid) { msg.textContent = 'Signing needs you to be signed in to Claude with access to this page.'; return; }
+    if (!gbCanSave()) { msg.textContent = 'Signing needs you to be signed in to Claude with access to this page.'; return; }
     const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'Pinning…';
-    try { await gbState.db.collection('guestbook').doc(gbState.uid).set({ name, text, at: Date.now() }); msg.textContent = 'Pinned! Thank you.'; sfx('chime'); ta.value = ''; }
+    try { await gbSave(name, text); msg.textContent = 'Pinned! Thank you.'; sfx('chime'); ta.value = ''; }
     catch (err) { msg.textContent = err && err.code === 'invalid_argument' ? 'Only invited visitors can sign this guestbook.' : 'That didn’t go through. Try again in a moment.'; }
     btn.disabled = false;
   });
