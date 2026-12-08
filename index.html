@@ -224,6 +224,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offs
 
 /* Institute Admin case: exact Figma sections, chapter menu, full-size viewer */
 .ad{--ad-ink:#1C2B4B;--ad-acc:#F7931E;display:flex;flex-direction:column;gap:16px;color:var(--ad-ink)}
+.ad.ag{--ad-ink:#3B2A22;--ad-acc:#B95732}
+.ad.ag .ad-cover{background:#F2EBDD;box-shadow:inset 0 0 0 1px rgba(59,42,34,.1)}
+.ag-mark{width:72px;height:72px;border-radius:36px 36px 6px 6px}
+.ad.ag .ad-sub,.ad.ag .ad-title span{color:#6A5248}
+.ad.ag .ad-meta{border-top-color:rgba(59,42,34,.14)}
+.ad.ag .ad-meta b,.ad.ag .ad-tip,.ad.ag .ad-toc small,.ad.ag .ad-chhead p,.ad.ag .ad-end p span{color:#8A7166}
+.ad.ag .ad-toc button:hover,.ad.ag .ad-totop{background:#F6E2D3}
+.ad.ag .ad-slide{box-shadow:0 0 0 1px rgba(59,42,34,.1)}
 .ad-cover{background:#FFF7EC;border-radius:24px;padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:14px;align-items:flex-start;box-shadow:inset 0 0 0 1px rgba(28,43,75,.08)}
 .ad-mark{width:52px;height:52px}
 .ad-kick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ad-acc);margin:0}
@@ -1158,12 +1166,13 @@ renderUI(); setView('head'); frame();
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
-<script src="world.js?v=2"></script>
-<script src="extras.js?v=2"></script>
-<script src="extras-ui.js?v=2"></script>
-<script src="numa-case.js?v=2"></script>
-<script src="admin-case.js?v=2"></script>
-<script src="about.js?v=2"></script>
-<script src="music.js?v=2"></script>
+<script src="world.js?v=3"></script>
+<script src="extras.js?v=3"></script>
+<script src="extras-ui.js?v=3"></script>
+<script src="numa-case.js?v=3"></script>
+<script src="admin-case.js?v=3"></script>
+<script src="angala-case.js?v=3"></script>
+<script src="about.js?v=3"></script>
+<script src="music.js?v=3"></script>
 </body>
 </html>

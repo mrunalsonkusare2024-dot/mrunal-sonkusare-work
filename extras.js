@@ -321,7 +321,8 @@ const FACTS = [
   'Numa’s wireframes took 44 screens to map every money task, from salary day to savings goals.',
   'Every studio room is painted in its building’s colour. Small things matter!',
   'For Institute Admin I shadowed five office staff before drawing a single screen.',
-  'Crumbel’s brand has its own mascots. Find them inside Graphic Design!'
+  'Crumbel’s brand has its own mascots. Find them inside Graphic Design!',
+  'Angala’s logo is a coffee picker under a hill sunrise. Every element on it has a reason, see Graphic Design!'
 ];
 const ray = new T.Raycaster(), ndc = new T.Vector2();
 function pickAt(cx, cy) {

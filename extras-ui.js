@@ -458,6 +458,7 @@ const CASES = {
   },
   numa: { deck: true },   // rendered by numa-case.js, following the Figma deck
   admin: { deck: 'admin' }, // rendered by admin-case.js: exact sections from the two Figma files
+  angala: { deck: 'angala' }, // rendered by angala-case.js: the 16 original guideline slides
   nursery: {
     t: { bg: '#F4FCFF', ink: '#2B2240', soft: '#5E5873', acc: '#7A50B5', c: ['#FFF6CC', '#FDE4EB', '#E7F5DE', '#E3F8FD'], cover: '#8C65C0', coverInk: '#FFFFFF' },
     cover: { logo: 'img/logo-nursery.png', alt: 'Bee and Turtle Play School logo', w: 300, kick: 'UI/UX case study · Website', title: 'Learning can be joyful, colourful and calm.', sub: 'A website for a Nagpur junior school with Nursery, LKG and UKG, and an admission flow parents can finish in four calm steps.' },
@@ -540,7 +541,7 @@ function caseBlock(b, n) {
 function openCase(s, i) {
   sfx('click');
   const p = s.projects[i], c = CASES[p.id]; if (!c) return;
-  if (c.deck) { const R = c.deck === 'admin' ? P.adminDeck : P.numaDeck; if (R) dialog(p.title, R.render(p), 'wide case'); return; }
+  if (c.deck) { const R = c.deck === 'admin' ? P.adminDeck : c.deck === 'angala' ? P.angalaDeck : P.numaDeck; if (R) dialog(p.title, R.render(p), 'wide case'); return; }
   const t = c.t, cv = c.cover;
   const vars = `--t-bg:${t.bg};--t-ink:${t.ink};--t-soft:${t.soft};--t-acc:${t.acc};--c0:${t.c[0]};--c1:${t.c[1]};--c2:${t.c[2]};--c3:${t.c[3]};--t-cover:${t.cover};--t-cover-ink:${t.coverInk}`;
   const chaps = c.blocks.filter(b => b.chap);

@@ -36,7 +36,9 @@ const STOPS = [
     note: 'Bold colours and a lot of type live in here.',
     projects: [
       ui('Brand identity · app UI', 'Crumbel Bakery Café', 'A complete brand guideline for a cosy bakery café: logo, colours, type, illustrations and mascots, carried into an ordering app.', ['Branding', 'Illustration', 'Figma', 'App UI'], '2025',
-        { id: 'crumbel', svg: logoCover('#FBF0E3', 'img/logo-crumbel.webp', 220) })
+        { id: 'crumbel', svg: logoCover('#FBF0E3', 'img/logo-crumbel.webp', 220) }),
+      ui('Brand identity · packaging', 'Angala Coffee', 'Brand guidelines for a specialty coffee roaster that honours the pickers and hills behind every bean: logo, palette, type, icons, labels, tin and box dielines.', ['Branding', 'Packaging', 'Illustrator'], '2026',
+        { id: 'angala', svg: '<svg viewBox="0 0 340 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="img/angala-card.webp" width="340" height="150" preserveAspectRatio="xMidYMid slice"/></svg>' })
     ] },
   { id: 'il', root: 'IL_Building', name: 'Illustration', dest: 'Illustration house', short: 'Illustration', tint: '#F1F6EC', c1: '#A9C79A', c2: '#5E8A55',
     say: 'This little wooden house is for Illustration. New pieces are on their way, so come back soon!',
